@@ -32,10 +32,10 @@
 
 <body class="index-page">
 
-  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
-    <i class="header-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Открыть меню"
-      aria-controls="navmenu" aria-expanded="false"></i>
+  <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Открыть меню"
+    aria-controls="header" aria-expanded="false"></button>
 
+  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
     <div class="header-container d-flex flex-column align-items-start">
       <nav id="navmenu" class="navmenu" aria-label="Основная навигация">
         <ul>
@@ -72,8 +72,12 @@
                   <a href="#contact" class="btn btn-outline">Связаться</a>
                 </div>
 
+                <div class="hero-actions">
+                  <a href="/magic" class="btn btn-secret"><i class="bi bi-stars" aria-hidden="true"></i>секретик</a>
+                </div>
+
                 <div class="social-links">
-                  <a href="https://github.com/arinamklvch" target="_blank" rel="noopener noreferrer"
+                  <a href="https://github.com/wwhoisriri" target="_blank" rel="noopener noreferrer"
                     aria-label="GitHub"><i class="bi bi-github"></i></a>
                   <a href="https://t.me/wwhoisriri" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i
                       class="bi bi-telegram"></i></a>
@@ -217,7 +221,7 @@
                   <li>Хранит метаданные комиксов в PostgreSQL, строит инвертированный индекс для поиска, предоставляет
                     эндпоинты HTTP API и включает небольшой браузерный интерфейс для входа в систему и поиска комиксов.</li>
                 </ul>
-                <a href="https://github.com/arinamklvch/xkcd-helper" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/wwhoisriri/xkcd-helper" target="_blank" rel="noopener noreferrer"
                   class="project-link">
                   Открыть проект на GitHub <i class="bi bi-arrow-up-right"></i>
                 </a>
@@ -300,9 +304,6 @@
 
   <a href="#hero" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"
     aria-label="Наверх"><i class="bi bi-arrow-up-short"></i></a>
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 

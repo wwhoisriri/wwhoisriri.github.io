@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic · Арина Михалевич</title>
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/magic.css">
+</head>
+<body{% if not session.user %} class="login-page"{% endif %}>
+  <header><a class="back-link" href="/"><span aria-hidden="true">←</span> Назад</a>
+  {% if session.user %}<form method="post" action="{{ url_for('magic.logout') }}"><span>{{ session.user }}</span>
+    <input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Выйти</button></form>{% endif %}</header>
+  <main>
+    {% for message in get_flashed_messages() %}<p role="alert">{{ message }}</p>{% endfor %}
+    {% if session.user %}
+    <section id="room" data-token="{{ session.csrf }}" data-player="{{ session.player }}"
+      data-walk-rules='{{ walk_rules|tojson }}'>
+      <canvas width="480" height="210" tabindex="0" role="button" aria-label="Погладить Патрика"></canvas>
+      <p id="status" role="status"></p>
+      <button id="retry-score" hidden>Повторить сохранение</button>
+      <div class="actions">
+        <button data-action="feed">Покормить</button><button data-action="walk">Выгулять</button><button data-action="sleep">Уложить спать</button>
+      </div>
+    </section>
+    <section class="ranking" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Рейтинг прогулок</h2>
+      <div id="walk-table" data-version="{{ ranking_version }}">{% include "walk_table.html" %}</div>
+    </section>
+    <script defer src="/assets/js/magic.js"></script>
+    {% else %}
+    <section class="gate" aria-label="Вход в игру">
+      <div class="patrick-ears" aria-hidden="true"></div>
+      <p class="gate-prompt">Авторизуйтесь, чтобы попасть на секретную страницу</p>
+      {% if configured %}
+      <a class="login" href="{{ url_for('magic.login') }}">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="12" fill="#FC3F1D"/>
+          <path fill="#fff" d="M15.7 4.7h-3.1c-3.3 0-5.3 1.7-5.3 4.5 0 2.1 1 3.5 2.9 4.9l-3.4 5.2h2.8l3.8-5.9-1.3-.9c-1.6-1.1-2.4-2-2.4-3.5 0-1.6 1-2.5 2.9-2.5h.8v12.8h2.3z"/>
+        </svg>
+        Войти через Яндекс
+      </a>
+      {% else %}<p>Вход через Яндекс пока не настроен.</p>{% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body></html>

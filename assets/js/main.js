@@ -24,11 +24,15 @@
 
   if (headerToggleBtn) {
     headerToggleBtn.addEventListener('click', headerToggle);
-    headerToggleBtn.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
+    const mobileMenu = matchMedia('(width < 1200px)');
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobileMenu.matches && header.classList.contains('header-show')) {
         headerToggle();
+        headerToggleBtn.focus();
       }
+    });
+    mobileMenu.addEventListener('change', () => {
+      if (header.classList.contains('header-show')) headerToggle();
     });
   }
 
@@ -58,10 +62,10 @@
   const copyEmailButton = document.querySelector('.copy-email');
 
   if (copyEmailButton) {
+    const email = copyEmailButton.dataset.email;
+    const emailValue = copyEmailButton.querySelector('.email-value');
+    let resetTimer;
     copyEmailButton.addEventListener('click', async () => {
-      const email = copyEmailButton.dataset.email;
-      const emailValue = copyEmailButton.querySelector('.email-value');
-      const originalText = emailValue.textContent;
 
       try {
         await navigator.clipboard.writeText(email);
@@ -74,13 +78,14 @@
         textArea.style.opacity = '0';
         document.body.appendChild(textArea);
         textArea.select();
-        document.execCommand('copy');
+        const copied = document.execCommand('copy');
         textArea.remove();
-        emailValue.textContent = 'Скопировано в буфер обмена';
+        emailValue.textContent = copied ? 'Скопировано в буфер обмена' : email;
       }
 
-      setTimeout(() => {
-        emailValue.textContent = originalText;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        emailValue.textContent = email;
       }, 2000);
     });
   }
